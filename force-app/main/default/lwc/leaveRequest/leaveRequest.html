@@ -1,0 +1,57 @@
+<template>
+    <lightning-card>
+        <template lwc:if={myLeaves}>
+            <lightning-datatable
+                key-field="Id"
+                data={myLeaves}
+                columns={columns}
+                onrowaction={rowActionHandler}>
+            </lightning-datatable>
+        </template>
+        <template lwc:if={norecordsfound}>
+            <div class="slds-align_absolute-center slds-p-around_small slds-text-heading_medium">
+                <p>No Leaves Founded.</p>
+            </div>
+        </template>
+    </lightning-card>
+
+    <template lwc:if={showModalPopup}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            aria-modal="true"
+            class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                    <button
+                        class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close"
+                        onclick={popupClostHandler}>
+                        <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                    </button>
+                    <div class="slds-modal__header">
+                        <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Leave Requests</h1>
+                    </div>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <lightning-record-edit-form
+                            object-api-name={objectApiName}
+                            record-id={recordId}
+                            onsuccess={successHandler}
+                            lwc:ref="leaveRequestForm">
+                            <lightning-Output-field field-name='User__c'> </lightning-output-field>
+                            <lightning-output-field field-name='From_Date__c'> </lightning-output-field>
+                            <lightning-output-field field-name='To_Date__c'> </lightning-output-field>
+                            <lightning-output-field field-name='Reason__c'> </lightning-output-field>
+                            <lightning-input-field field-name="Status__c"></lightning-input-field>
+                            <lightning-input-field field-name="Manager_Comment__c"></lightning-input-field>
+                            <div class="slds-var-m-top_medium">
+                                <lightning-button variant="brand" type="submit" label="Save">
+                                </lightning-button>
+                                <lightning-button label="Cancle" class="slds-m-left_small" onclick={popupClostHandler}></lightning-button>
+                            </div>
+                        </lightning-record-edit-form>
+                    </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+</template>
